@@ -5,7 +5,7 @@ import java.util.Set;
 
 final class CommonPasswords {
 
-    private static final Set<String> COMMON_PASSWORDS = Set.of(
+    static final Set<String> COMMON_PASSWORDS = Set.of(
             // Basic passwords
             "password",
             "password1",
