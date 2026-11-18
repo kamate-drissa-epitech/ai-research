@@ -10,7 +10,7 @@ public record RegisterRequest (
         @NotBlank @Email String
         email,
 
-        @NotBlank @Size(min = 10, max = 22, message = "Password must be at least 10")
+        @NotBlank @Size(min = 8, max = 15, message = "Password must be at least 10")
         String password,
 
         @NotBlank
