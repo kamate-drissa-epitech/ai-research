@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: ai-research
+
+server:
+  port: 5000
