@@ -23,6 +23,7 @@ public class SecurityConfig {
     private  final CorsConfigurationSource corsConfigurationSource;
     private final RestAuthEntryPoint restAuthEntryPoint;
     private final RestAccessDeniedHandler restAccessDeniedHandler;
+    private final RateLimitFilter rateLimitFilter;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
