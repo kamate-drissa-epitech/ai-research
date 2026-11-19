@@ -7,7 +7,9 @@ public enum ErrorCode {
     VALIDATION_FAILED(HttpStatus.UNPROCESSABLE_CONTENT),
     NOT_FOUND(HttpStatus.NOT_FOUND),
     FILE_TOO_LARGE(HttpStatus.PAYLOAD_TOO_LARGE),
-    UNAUTHORIZED(HttpStatus.UNAUTHORIZED);
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED),
+    FORBIDDEN(HttpStatus.FORBIDDEN),;
+
 
     private final HttpStatus httpStatus;
 
