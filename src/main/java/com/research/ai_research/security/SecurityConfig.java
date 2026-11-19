@@ -11,6 +11,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
@@ -20,6 +21,7 @@ public class SecurityConfig {
 
     private static final int BCRYPT_STRENGTH = 12;
     private  final CorsConfigurationSource corsConfigurationSource;
+    private final RestAuthEntryPoint restAuthEntryPoint;
 
     @Bean
     public PasswordEncoder passwordEncoder() {

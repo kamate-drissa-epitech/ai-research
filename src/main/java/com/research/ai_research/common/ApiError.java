@@ -1,5 +1,24 @@
 package com.research.ai_research.common;
 
-public record ApiError() {
+import java.util.Map;
+
+public record ApiError(
+        String code,
+        String message,
+        String field,
+        Map<String, Object> details
+) {
+
+    public static ApiError of(ErrorCode code, String message) {
+        return new ApiError(code.name(), message, null, null);
+    }
+
+    public static ApiError of(ErrorCode code, String message, Map<String, Object> details) {
+        return new ApiError(code.name(), message, null, details);
+    }
+
+    public static ApiError of(ErrorCode code) {
+        return new ApiError(code.name(), null, null, null);
+    }
 
 }

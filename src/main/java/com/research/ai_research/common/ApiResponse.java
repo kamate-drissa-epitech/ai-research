@@ -28,4 +28,14 @@ public record ApiResponse<T>(
                 Instant.now()
         );
     }
+
+    public static  ApiResponse<Void> error(ApiError error, String traceId) {
+        return new ApiResponse<>(
+                false,
+                null,
+                error,
+                traceId,
+                Instant.now()
+        );
+    }
 }
