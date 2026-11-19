@@ -7,8 +7,8 @@ import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 
 public record RegisterRequest (
-        @NotBlank @Email String
-        email,
+        @NotBlank @Email
+        String email,
 
         @NotBlank @Size(min = 8, max = 15, message = "Password must be at least 10")
         String password,
