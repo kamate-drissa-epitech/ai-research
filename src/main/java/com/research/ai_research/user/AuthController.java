@@ -2,6 +2,7 @@ package com.research.ai_research.user;
 
 import com.research.ai_research.common.ApiResponse;
 import com.research.ai_research.user.dto.AuthResponse;
+import com.research.ai_research.user.dto.LoginRequest;
 import com.research.ai_research.user.dto.RegisterRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -23,6 +24,17 @@ public class AuthController {
     public ResponseEntity<ApiResponse<AuthResponse>> register(
             @Valid @RequestBody RegisterRequest request) throws Exception {
         AuthResponse authResponse = authService.register(request);
+
+        return ResponseEntity.ok(ApiResponse.ok(
+                authResponse
+        ));
+
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
+            @Valid @RequestBody LoginRequest request) throws Exception {
+        AuthResponse authResponse = authService.login(request);
 
         return ResponseEntity.ok(ApiResponse.ok(
                 authResponse

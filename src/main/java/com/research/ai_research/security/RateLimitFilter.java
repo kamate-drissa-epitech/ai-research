@@ -11,6 +11,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Component;
 import org.springframework.util.AntPathMatcher;
@@ -24,6 +25,7 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class RateLimitFilter extends OncePerRequestFilter {
@@ -41,8 +43,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
 
         Limit limit = resolveLimit(request);
-        if (limit == null) {
-            String key = limit.category + ":" + resolveKey(request);
+        log.info("limit {}", limit);
+        if (limit != null) {
+            String key = limit.category() + ":" + resolveKey(request);
 
             Bucket bucket = this.bucket.computeIfAbsent(
                     key,
@@ -116,15 +119,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private String resolveKey(HttpServletRequest request) {
         String header = request.getHeader("Authorization");
 
-        if (header == null || !header.startsWith("Bearer ")) {
-            return null;
+        if (header != null && header.startsWith("Bearer ")) {
+            Optional<AuthPrincipal> principal = jwtService.parse(header.substring(7));
+
+            if (principal.isPresent()){
+                return "user:" + principal.get().userId();
+            }
         }
 
-        Optional<AuthPrincipal> principal = jwtService.parse(header.substring(7));
-
-        if (principal.isPresent()){
-            return "user:" + principal.get().userId();
-        }
         return "ip:" + clientIp(request);
 
     }

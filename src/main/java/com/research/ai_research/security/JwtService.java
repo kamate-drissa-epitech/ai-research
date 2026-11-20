@@ -5,8 +5,8 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import lombok.Data;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -21,7 +21,9 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class JwtService {
 
-    private final String secret = "zlfnomznlffejfjejfzlekfjle";
+
+    @Value("${jwt.secret}")
+    private String secret ;
 
     private SecretKey key() {
         return Keys.hmacShaKeyFor(
