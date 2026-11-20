@@ -20,6 +20,7 @@ import tools.jackson.databind.ObjectMapper;
 import javax.swing.text.html.Option;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -31,6 +32,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final ConcurrentHashMap<String, Bucket> bucket = new ConcurrentHashMap<>();
     private final AntPathMatcher matcher = new AntPathMatcher();
+    private final JwtService jwtService;
 
 
     @Override
@@ -118,7 +120,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return null;
         }
 
-        Option<AuthPrincipal> principal = jwtService.parse(header.substring(7));
+        Optional<AuthPrincipal> principal = jwtService.parse(header.substring(7));
 
         if (principal.isPresent()){
             return "user:" + principal.get().userId();
