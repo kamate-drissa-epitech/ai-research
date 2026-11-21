@@ -3,6 +3,7 @@ package com.research.ai_research.workspace;
 import com.research.ai_research.common.SoftDeletableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
+@Table(name = "workspaces")
 public class Workspace extends SoftDeletableEntity {
 
     @Column(nullable = false)
