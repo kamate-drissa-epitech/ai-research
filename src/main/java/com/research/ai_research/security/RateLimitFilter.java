@@ -43,7 +43,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
 
         Limit limit = resolveLimit(request);
-        log.info("limit {}", limit);
         if (limit != null) {
             String key = limit.category() + ":" + resolveKey(request);
 
