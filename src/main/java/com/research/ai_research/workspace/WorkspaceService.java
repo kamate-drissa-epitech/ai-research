@@ -44,8 +44,8 @@ public class WorkspaceService {
     }
 
     public Workspace update(
-            UUID workspaceId,
             UUID ownerId,
+            UUID workspaceId,
             UpdateWorkspaceRequest request
     ) throws Exception {
         Workspace ws = get(workspaceId, ownerId);
