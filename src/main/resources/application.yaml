@@ -21,7 +21,17 @@ app:
     allowed-origins: http://localhost:5173
 
 jwt:
-  secret: a8f31c7e9d42b605f18c3a7e4b92d6f0c51a83d7e6b4f29c0a5d18e3f7b6249
+  secret:
+
+
+storage:
+  endpoint:
+  region:
+  bucket-name:
+  key-prefix:
+  key-id:
+  application-key:
+  path-style-access: true
 
 
 server:
