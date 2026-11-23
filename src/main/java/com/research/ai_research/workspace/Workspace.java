@@ -4,9 +4,7 @@ import com.research.ai_research.common.SoftDeletableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -34,7 +32,7 @@ public class Workspace extends SoftDeletableEntity {
     @Column(nullable = false)
     private long bytesUsed = 0;
 
-    private static Workspace create(UUID ownerId,
+    public static Workspace create(UUID ownerId,
                                     String name,
                                     String description) {
         Workspace workspace = new Workspace();
