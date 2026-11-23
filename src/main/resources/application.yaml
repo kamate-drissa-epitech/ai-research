@@ -3,9 +3,9 @@ spring:
     name: ai-research
 
   datasource:
-    url: jdbc:postgresql://localhost:5442/ai_research?createDatabaseIfNotExists=true
-    username: ai_research
-    password: ai_research
+    url:
+    username:
+    password:
 
   jpa:
     hibernate:
@@ -18,20 +18,20 @@ spring:
 
 app:
   cors:
-    allowed-origins: http://localhost:5173
+    allowed-origins:
+
+  storage:
+    endpoint:
+    region:
+    bucket-name:
+    key-prefix:
+    key-id:
+    application-key:
+    path-style-access: true
 
 jwt:
   secret:
 
-
-storage:
-  endpoint:
-  region:
-  bucket-name:
-  key-prefix:
-  key-id:
-  application-key:
-  path-style-access: true
 
 
 server:
