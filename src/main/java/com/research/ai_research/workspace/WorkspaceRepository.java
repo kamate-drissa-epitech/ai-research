@@ -9,17 +9,20 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface WorkspaceRepository extends JpaRepository<Workspace, UUID> {
-    Optional<Workspace>  findByIdAndOwnerIdAndDeleteAtIsNull(
+    Optional<Workspace>  findByIdAndOwnerIdAndDeletedAtIsNull(
             UUID id, UUID ownerId
     );
-    List<Workspace> findAllByOwnerIdAndDeleteAtIsNullOrderByCreateAtDesc(UUID ownerId);
+    List<Workspace> findAllByOwnerIdAndDeletedAtIsNullOrderByCreatedAtDesc(UUID ownerId);
 
     long countByOwnerIdAndDeletedAtIsNull(UUID id);
 
-    @Query("select (count(w) > 0 ) from workspaces w "
-    + "where w.ownerId =: ownerId and "
-    + "lower(w.name) = lower(:name) and "
-    + "w.deletedAt is null")
+    @Query("""
+    SELECT (COUNT(w) > 0)
+    FROM Workspace w
+    WHERE w.ownerId = :ownerId
+      AND LOWER(w.name) = LOWER(:name)
+      AND w.deletedAt IS NULL
+    """)
     boolean existsByOwnerAndName(@Param("ownerId") UUID ownerId,
                                  @Param("name") String name);
 

@@ -59,7 +59,7 @@ public class WorkspaceController {
     @PatchMapping("/{wsId}")
     public ApiResponse<WorkspaceResponse> update(@CurrentUser UUID userId,
                                                  @PathVariable UUID wsId,
-                                                 UpdateWorkspaceRequest updateRequest) throws Exception {
+                                                 @RequestBody UpdateWorkspaceRequest updateRequest) throws Exception {
         Workspace ws = workspaceService.update(userId, wsId, updateRequest);
 
         return ApiResponse.ok(

@@ -4,11 +4,13 @@ import com.research.ai_research.workspace.dto.CreateWorkspaceRequest;
 import com.research.ai_research.workspace.dto.UpdateWorkspaceRequest;
 import com.research.ai_research.workspace.dto.WorkspaceResponse;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class WorkspaceService {
@@ -34,11 +36,11 @@ public class WorkspaceService {
     }
 
     public List<Workspace> listForOwner(UUID ownerId) {
-        return workspaceRepository.findAllByOwnerIdAndDeleteAtIsNullOrderByCreateAtDesc(ownerId);
+        return workspaceRepository.findAllByOwnerIdAndDeletedAtIsNullOrderByCreatedAtDesc(ownerId);
     }
 
     public Workspace get(UUID workspaceId, UUID ownerId) throws Exception {
-        return workspaceRepository.findByIdAndOwnerIdAndDeleteAtIsNull(
+        return workspaceRepository.findByIdAndOwnerIdAndDeletedAtIsNull(
                 workspaceId, ownerId
         ).orElseThrow(() -> new  Exception("Workspace not exists"));
     }
