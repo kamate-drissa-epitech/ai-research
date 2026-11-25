@@ -61,8 +61,6 @@ public class DocumentValidator {
         );
 
 
-
-        return null;
     }
 
     private String sha256(MultipartFile file) throws Exception {

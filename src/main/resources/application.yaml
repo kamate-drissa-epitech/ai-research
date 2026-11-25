@@ -3,9 +3,9 @@ spring:
     name: ai-research
 
   datasource:
-    url: jdbc:postgresql://localhost:5442/ai_research?createDatabaseIfNotExists=true
-    username: ai_research
-    password: ai_research
+    url:
+    username:
+    password:
 
   jpa:
     hibernate:
@@ -18,27 +18,23 @@ spring:
 
 app:
   cors:
-    allowed-origins: http://localhost:5173
+    allowed-origins:
 
   storage:
-    endpoint: https://s3.eu-central-003.backblazeb2.com
-    region: eu-central-003
-    bucket-name: kamate-ai-research
-    key-prefix: kamate_research
-    key-id: 0037dfc09d9d9840000000001
-    application-key: K003Xq5I4/DCRL2oCq0zb1Xup9WfsuI
+    endpoint:
+    region:
+    bucket-name:
+    key-prefix:
+    key-id:
+    application-key:
     path-style-access: true
-
   limits:
     max-file-bytes: 26214400 # 25 MB
     workspace-bytes: 5242880000 # 500 MB
     max-pdf-pages: 800
 
-
-
-
 jwt:
-  secret: a8f31c7e9d42b605f18c3a7e4b92d6f0c51a83d7e6b4f29c0a5d18e3f7b6249
+  secret:
 
 
 
