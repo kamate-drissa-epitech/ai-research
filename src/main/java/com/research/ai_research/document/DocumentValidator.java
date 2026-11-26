@@ -30,7 +30,7 @@ public class DocumentValidator {
             String checksumSha256
     ){}
 
-    public ValidatedUpload validatedUpload(MultipartFile file) throws Exception {
+    public ValidatedUpload validate(MultipartFile file) throws Exception {
 
         if (file.isEmpty()){
             throw new Exception("The uploaded file is empty");

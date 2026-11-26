@@ -1,0 +1,103 @@
+package com.research.ai_research.document;
+
+import com.research.ai_research.config.StorageProperties;
+import com.research.ai_research.document.storage.B2StorageService;
+import com.research.ai_research.document.storage.StorageKeyFactory;
+import com.research.ai_research.workspace.Workspace;
+import com.research.ai_research.workspace.WorkspaceService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class DocumentService {
+
+    private final WorkspaceService workspaceService;
+    private final DocumentValidator documentValidator;
+    private final LimitsProperties limitsProperties;
+    private final DocumentRepository documentRepository;
+    private final StorageProperties storageProperties;
+    private final StorageKeyFactory storageKeyFactory;
+    private final B2StorageService b2StorageService;
+
+    public Document upload(UUID workspaceId,
+                           UUID ownerId,
+                           MultipartFile file,
+                           String displayNameOverride
+                           ) throws Exception {
+        Workspace workspace = workspaceService.get(workspaceId, ownerId);
+        DocumentValidator.ValidatedUpload validated = documentValidator.validate(file);
+
+        assertWithInQuota(workspace, validated.sizeBytes());
+
+        Document existing = documentRepository
+                .findByIdAndWorkspace_IdAndChecksumSha256AndDeletedAtIsNull(workspaceId,validated.checksumSha256())
+                .orElse(null);
+
+        if (existing != null) {
+            return existing;
+        }
+        String displayName = displayNameOverride != null && displayNameOverride.isBlank()
+                ? displayNameOverride : file.getOriginalFilename();
+
+        Document document = Document.create(
+                workspace,
+                ownerId,
+                displayName,
+                file.getOriginalFilename(),
+                validated.sourceType(),
+                validated.mineType(),
+                validated.sizeBytes(),
+                validated.checksumSha256(),
+                storageProperties.bucket(),
+                "pending"
+        );
+
+        document = documentRepository.save(document);
+
+        String storageKey = storageKeyFactory
+                .originalKey(workspaceId,document.getId(),file.getOriginalFilename());
+
+        document.setStorageKey(storageKey);
+
+        String contentType = file.getContentType() != null
+                ? file.getContentType() : validated.mineType();
+
+        try {
+            b2StorageService.put(storageKey,
+                    file.getInputStream(),
+                    file.getSize(),
+                    contentType);
+        } catch (IOException e) {
+            document.markFailed("STORAGE_WRITE_FAILED",
+                    "couldn't upload file"
+                    );
+            documentRepository.save(document);
+            throw new UncheckedIOException(e);
+        }
+
+        document.setDocumentStatus(DocumentStatus.UPLOADED);
+        documentRepository.save(document);
+
+        workspaceService.ajustCounters(workspaceId,
+                1,
+                validated.sizeBytes()
+                );
+
+        // Document injection
+        return  document;
+    }
+
+    private void assertWithInQuota(Workspace workspace, Long additionalBytes) throws Exception {
+        long limit = limitsProperties.workspaceBytes();
+
+        if (workspace.getBytesUsed() + additionalBytes > limit) {
+            throw new Exception("This workspace limit is only " + limit);
+        }
+    }
+}

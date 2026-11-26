@@ -1,5 +1,6 @@
 package com.research.ai_research.workspace;
 
+import com.research.ai_research.document.Document;
 import com.research.ai_research.workspace.dto.CreateWorkspaceRequest;
 import com.research.ai_research.workspace.dto.UpdateWorkspaceRequest;
 import com.research.ai_research.workspace.dto.WorkspaceResponse;
@@ -68,6 +69,20 @@ public class WorkspaceService {
     public void delete(UUID workspaceId, UUID ownerId) throws Exception {
         Workspace ws = get(workspaceId, ownerId);
         ws.softDelete();
+        workspaceRepository.save(ws);
+
+    }
+
+    public void ajustCounters(UUID workspaceId,
+                                   int docDelta,
+                                   long bytesDelta
+                                   ) throws Exception {
+        Workspace ws = workspaceRepository.findById(
+                workspaceId
+        ).orElseThrow(() -> new Exception("Workspace not exists"));
+
+        ws.setDocCount(Math.max(0, ws.getDocCount() + docDelta));
+        ws.setBytesUsed(Math.max(0, ws.getBytesUsed() + bytesDelta));
         workspaceRepository.save(ws);
 
     }

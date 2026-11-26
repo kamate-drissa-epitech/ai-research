@@ -89,5 +89,12 @@ public class Document extends SoftDeletableEntity {
         return document;
     }
 
+    public void markFailed(String code, String message) {
+        this.documentStatus = DocumentStatus.FAILED;
+        this.errorCode = code;
+        this.errorMessage = message;
+
+    }
+
 
 }
