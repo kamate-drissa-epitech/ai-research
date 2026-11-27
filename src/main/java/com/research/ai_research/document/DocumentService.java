@@ -2,6 +2,7 @@ package com.research.ai_research.document;
 
 import com.research.ai_research.config.StorageProperties;
 import com.research.ai_research.document.dto.DocumentContentResponse;
+import com.research.ai_research.document.dto.PresignedUrl;
 import com.research.ai_research.document.storage.B2StorageService;
 import com.research.ai_research.document.storage.StorageKeyFactory;
 import com.research.ai_research.workspace.Workspace;
@@ -14,6 +15,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.time.Duration;
 import java.util.UUID;
 
 @Service
@@ -27,6 +29,7 @@ public class DocumentService {
     private final StorageProperties storageProperties;
     private final StorageKeyFactory storageKeyFactory;
     private final B2StorageService b2StorageService;
+    private final  static Duration DOWNLOAD_TTL = Duration.ofMinutes(10);
 
     public Document upload(UUID workspaceId,
                            UUID ownerId,
@@ -176,6 +179,14 @@ public class DocumentService {
 
 
 
+    }
+
+    public PresignedUrl presignedUrlDownload(
+            UUID documentId,
+            UUID ownerId
+    ) throws Exception {
+        Document doc = get(documentId, ownerId);
+        return b2StorageService.presignedGet(doc.getStorageKey(), DOWNLOAD_TTL);
     }
 
     private void assertWithInQuota(Workspace workspace, Long additionalBytes) throws Exception {
