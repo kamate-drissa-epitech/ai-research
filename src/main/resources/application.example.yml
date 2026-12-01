@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: ai-research
+
+  datasource:
+    url:
+    username:
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+app:
+  cors:
+    allowed-origins:
+
+  storage:
+    endpoint:
+    region:
+    bucket-name:
+    key-prefix:
+    key-id:
+    application-key:
+    path-style-access: true
+  limits:
+    max-file-bytes: 26214400 # 25 MB
+    workspace-bytes: 5242880000 # 500 MB
+    max-pdf-pages: 800
+
+jwt:
+  secret:
+
+
+
+server:
+  port: 5000
