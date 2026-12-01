@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public record StorageProperties(
         String endpoint,
         String region,
-        String bucket,
+        String bucketName,
         String keyId,
         String applicationKey,
         boolean pathStyleAccess,

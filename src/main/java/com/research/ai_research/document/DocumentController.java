@@ -7,12 +7,14 @@ import com.research.ai_research.document.dto.PageResponse;
 import com.research.ai_research.document.dto.PresignedUrl;
 import com.research.ai_research.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 public class DocumentController {
@@ -58,7 +60,6 @@ public class DocumentController {
     ) throws Exception {
 
         Document doc = documentService.get(docId, userId);
-
         return ApiResponse.ok(
                 DocumentResponse.from(doc)
         );
@@ -71,6 +72,7 @@ public class DocumentController {
     ) throws Exception {
 
         PresignedUrl url = documentService.presignedUrlDownload(docId, userId);
+        log.info("URL {}: ", url);
 
         return ApiResponse.ok(
                 url

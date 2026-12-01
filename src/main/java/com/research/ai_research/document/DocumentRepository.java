@@ -1,3 +1,4 @@
+
 package com.research.ai_research.document;
 
 import org.springframework.data.domain.Page;
@@ -10,30 +11,41 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface DocumentRepository extends JpaRepository<Document, UUID> {
+
     Optional<Document> findByIdAndWorkspace_OwnerIdAndDeletedAtIsNull(
-            UUID id, UUID ownerId
+            UUID id,
+            UUID ownerId
     );
 
-    Optional<Document> findByIdAndDeletedAtIsNull(UUID id);
+    Optional<Document> findByIdAndDeletedAtIsNull(
+            UUID id
+    );
 
     Optional<Document> findByIdAndWorkspace_IdAndChecksumSha256AndDeletedAtIsNull(
-            UUID workspaceId, String checksum
+            UUID id,
+            UUID workspaceId,
+            String checksumSha256
     );
 
-    Optional<Document> findByIdAndWorkspace_IdAndDeleteAtIsNull(
-            UUID id, UUID workspaceId
+    Optional<Document> findByIdAndWorkspace_IdAndDeletedAtIsNull(
+            UUID id,
+            UUID workspaceId
     );
 
     @Query("""
-        SELECT d from Document d
-        WHERE d.workspace.id = :workspaceId and d.deletedAd IS NULL
-        AND (:status IS NULL OR d.status = :status)
+        SELECT d FROM Document d
+        WHERE d.workspace.id = :workspaceId
+        AND d.deletedAt IS NULL
+        AND (:documentStatus IS NULL OR d.documentStatus = :documentStatus)
         AND (:sourceType IS NULL OR d.sourceType = :sourceType)
-        AND LOWER(d.displayName) LIKE LOWER(CONCAT("%",:q,"%"))
+        AND (
+            :q IS NULL
+            OR LOWER(d.displayName) LIKE LOWER(CONCAT('%', :q, '%'))
+        )
     """)
     Page<Document> search(
             @Param("workspaceId") UUID workspaceId,
-            @Param("status") DocumentStatus documentStatus,
+            @Param("documentStatus") DocumentStatus documentStatus,
             @Param("sourceType") SourceType sourceType,
             @Param("q") String q,
             Pageable pageable

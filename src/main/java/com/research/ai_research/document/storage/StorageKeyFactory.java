@@ -8,7 +8,6 @@ import java.util.UUID;
 import java.util.regex.Pattern;
 
 @Component
-@RequiredArgsConstructor
 public class StorageKeyFactory {
 
     private static final Pattern UNSAFE_CHARACTER=Pattern.compile("[^A-Za-z0-9._-]");

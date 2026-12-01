@@ -35,7 +35,7 @@ public class B2StorageService implements StorageService{
 
         s3Client.putObject(
                 PutObjectRequest.builder()
-                        .bucket(storageProperties.bucket())
+                        .bucket(storageProperties.bucketName())
                         .key(key)
                         .contentType(contentType)
                         .contentLength(contentLength)
@@ -48,7 +48,7 @@ public class B2StorageService implements StorageService{
     public InputStream get(String key) {
         return s3Client.getObject(
                 GetObjectRequest.builder()
-                        .bucket(storageProperties.bucket())
+                        .bucket(storageProperties.bucketName())
                         .key(key)
                         .build()
 
@@ -73,20 +73,23 @@ public class B2StorageService implements StorageService{
                         .signatureDuration(ttl)
                         .getObjectRequest(
                                 GetObjectRequest.builder()
-                                        .bucket(storageProperties.bucket())
+                                        .bucket(storageProperties.bucketName())
                                         .key(key)
                                         .build()
                         )
                         .build()
         );
-        return null;
+        return new PresignedUrl(
+                presigned.url().toString(),
+                presigned.expiration()
+        );
     }
 
     @Override
     public void delete(String key) {
         s3Client.deleteObject(
                 DeleteObjectRequest.builder()
-                        .bucket(storageProperties.bucket())
+                        .bucket(storageProperties.bucketName())
                         .key(key)
                         .build()
         );
@@ -97,7 +100,7 @@ public class B2StorageService implements StorageService{
         try {
             s3Client.headObject(
                     HeadObjectRequest.builder()
-                            .bucket(storageProperties.bucket())
+                            .bucket(storageProperties.bucketName())
                             .key(key)
                             .build()
             );

@@ -8,6 +8,7 @@ import com.research.ai_research.document.storage.StorageKeyFactory;
 import com.research.ai_research.workspace.Workspace;
 import com.research.ai_research.workspace.WorkspaceService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,7 @@ import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class DocumentService {
@@ -42,7 +44,7 @@ public class DocumentService {
         assertWithInQuota(workspace, validated.sizeBytes());
 
         Document existing = documentRepository
-                .findByIdAndWorkspace_IdAndChecksumSha256AndDeletedAtIsNull(workspaceId,validated.checksumSha256())
+                .findByIdAndWorkspace_IdAndChecksumSha256AndDeletedAtIsNull(ownerId, workspaceId,validated.checksumSha256())
                 .orElse(null);
 
         if (existing != null) {
@@ -51,6 +53,7 @@ public class DocumentService {
         String displayName = displayNameOverride != null && displayNameOverride.isBlank()
                 ? displayNameOverride : file.getOriginalFilename();
 
+        log.info("Bucket {}", storageProperties.bucketName());
         Document document = Document.create(
                 workspace,
                 ownerId,
@@ -60,7 +63,7 @@ public class DocumentService {
                 validated.mineType(),
                 validated.sizeBytes(),
                 validated.checksumSha256(),
-                storageProperties.bucket(),
+                storageProperties.bucketName(),
                 "pending"
         );
 
@@ -186,6 +189,8 @@ public class DocumentService {
             UUID ownerId
     ) throws Exception {
         Document doc = get(documentId, ownerId);
+        log.info("DocId {} : ", documentId);
+        log.info("Doc: {}" , doc.getStorageKey());
         return b2StorageService.presignedGet(doc.getStorageKey(), DOWNLOAD_TTL);
     }
 
