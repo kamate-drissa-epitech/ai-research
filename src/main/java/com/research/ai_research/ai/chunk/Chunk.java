@@ -1,6 +1,6 @@
 package com.research.ai_research.ai.chunk;
 
-public record chunk(
+public record Chunk(
         int chunkIndex,
         String content,
         int tokenCount,
