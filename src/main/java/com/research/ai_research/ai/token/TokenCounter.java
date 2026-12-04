@@ -11,7 +11,7 @@ public class TokenCounter {
     private final Encoding encoding;
 
 
-    public TokenCounter(Encoding encoding) {
+    public TokenCounter() {
         this.encoding = Encodings.newDefaultEncodingRegistry()
                 .getEncoding(EncodingType.O200K_BASE);
     }
